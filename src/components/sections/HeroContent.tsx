@@ -34,10 +34,11 @@ export function HeroContent() {
       <MotionReveal>
         <h1
           id="hero-heading"
-          className="font-display text-[clamp(1.45rem,6.3vw,2.35rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#F4F4F5] sm:text-[clamp(2.35rem,5.4vw,4.65rem)] sm:leading-[1.06]"
+          className="font-display text-[clamp(2.35rem,10.6vw,3.2rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#F4F4F5] sm:text-[clamp(2.35rem,5.4vw,4.65rem)] sm:leading-[1.06]"
         >
-          <span className="block whitespace-nowrap">
-            Your Business Deserves a
+          <span className="block sm:whitespace-nowrap">
+            <span className="block whitespace-nowrap sm:inline">Your Business </span>
+            <span className="block whitespace-nowrap sm:inline">Deserves a</span>
           </span>
           <span className="block whitespace-nowrap text-[#F15A24]">
             Better Website.
@@ -46,14 +47,14 @@ export function HeroContent() {
       </MotionReveal>
 
       <MotionReveal delay={0.05}>
-        <p className="mt-5 max-w-[540px] text-base leading-[1.65] text-[#A1A1AA] sm:mt-6 sm:text-[18px]">
+        <p className="mt-5 max-w-[540px] text-[17px] leading-[1.6] text-[#A1A1AA] sm:mt-6 sm:text-[18px] sm:leading-[1.65]">
           We design and develop websites that look great, work smoothly and
           connect with your customers.
         </p>
       </MotionReveal>
 
       <MotionReveal delay={0.1}>
-        <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Button
             href="#projects"
             variant="primary"
