@@ -165,20 +165,20 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
   const mobileCqw =
     charCount <= 10
-      ? "clamp(54px, 17.4cqw, 78px)"
+      ? "clamp(58px, 16.8cqw, 82px)"
       : charCount <= 13
-        ? "clamp(42px, 13.4cqw, 62px)"
+        ? "clamp(42px, 12.2cqw, 58px)"
         : charCount <= 18
-          ? "clamp(46px, 15.8cqw, 70px)"
-          : "clamp(38px, 12.8cqw, 58px)";
+          ? "clamp(48px, 15.0cqw, 68px)"
+          : "clamp(38px, 11.6cqw, 52px)";
   const desktopCqw =
     charCount <= 10
-      ? "clamp(64px, 14.2cqw, 144px)"
+      ? "clamp(78px, 15.6cqw, 210px)"
       : charCount <= 14
-        ? "clamp(54px, 10.6cqw, 108px)"
+        ? "clamp(64px, 11.4cqw, 156px)"
         : charCount <= 18
-          ? "clamp(44px, 8.2cqw, 84px)"
-          : "clamp(36px, 6.6cqw, 68px)";
+          ? "clamp(54px, 9.6cqw, 138px)"
+          : "clamp(44px, 7.8cqw, 114px)";
 
   // Build visible slides [-1, 0, +1] keeping stable keys so slides physically glide across slots
   const visibleSlots = canNavigate
@@ -236,19 +236,19 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className={`relative -mx-5 flex touch-pan-y items-center justify-center overflow-hidden pb-1 sm:mx-0 sm:w-full sm:pt-10 sm:pb-2 lg:pt-12 ${
-          isLongName ? "pt-12" : "pt-9"
+        className={`relative -mx-5 flex touch-pan-y items-center justify-center overflow-hidden pb-1 sm:mx-0 sm:w-full sm:pt-20 sm:pb-2 lg:pt-[104px] ${
+          isLongName ? "pt-[102px]" : "pt-[54px]"
         }`}
         style={{ perspective: "1400px" }}
       >
-        {/* Oversized Background Typography — crossfades simultaneously */}
+        {/* Oversized Background Typography — edge-to-edge centered across viewport with ~30% device overlap */}
         <div
           aria-hidden="true"
           style={{ containerType: "inline-size" }}
-          className={`pointer-events-none absolute inset-x-0 z-10 mx-auto grid w-full max-w-[1040px] justify-items-center px-1 select-none sm:top-[68px] sm:-translate-y-[68%] sm:px-2 lg:top-[84px] ${
+          className={`pointer-events-none absolute left-1/2 z-10 grid w-[98vw] max-w-[1440px] -translate-x-1/2 justify-items-center px-3 select-none sm:top-[90px] sm:-translate-y-[70%] sm:px-6 lg:top-[128px] ${
             isLongName
-              ? "top-[62px] -translate-y-[74%]"
-              : "top-[52px] -translate-y-[68%]"
+              ? "top-[108px] -translate-y-[70%]"
+              : "top-[60px] -translate-y-[70%]"
           }`}
         >
           <AnimatePresence initial={false} custom={direction}>
@@ -270,7 +270,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                   "--desk-fs": desktopCqw,
                 } as CSSProperties
               }
-              className="font-display col-start-1 row-start-1 text-center font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-white/[0.032] [font-size:var(--mob-fs)] sm:whitespace-nowrap sm:[font-size:var(--desk-fs)]"
+              className="font-display col-start-1 row-start-1 text-center font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-white/[0.055] [font-size:var(--mob-fs)] sm:whitespace-nowrap sm:[font-size:var(--desk-fs)]"
             >
               {backdropTitle}
             </motion.p>
