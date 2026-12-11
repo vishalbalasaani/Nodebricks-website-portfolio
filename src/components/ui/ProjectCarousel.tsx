@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -31,6 +32,100 @@ function getIsDesktop() {
 
 function getIsDesktopServer() {
   return true;
+}
+
+interface FitBackdropTextProps {
+  text: string;
+  direction: 1 | -1;
+  shouldReduceMotion: boolean | null;
+  mobileSize: string;
+  desktopSize: string;
+}
+
+function ScaledBackdropLine({
+  text,
+  direction,
+  shouldReduceMotion,
+  mobileSize,
+  desktopSize,
+}: FitBackdropTextProps) {
+  const spanRef = useRef<HTMLSpanElement | null>(null);
+  const [scaleX, setScaleX] = useState(1);
+
+  const measureFit = useCallback(() => {
+    const span = spanRef.current;
+    const parent = span?.parentElement;
+    if (!span || !parent) return;
+
+    const available = parent.clientWidth;
+    const natural = span.scrollWidth;
+    if (available <= 0 || natural <= 0) return;
+
+    const isMobileViewport = window.innerWidth < 640;
+    const targetWidth = Math.max(1, available - (isMobileViewport ? 12 : 32));
+
+    // On mobile: scale horizontally around center so left & right gaps match corner-to-corner.
+    // On tablet/desktop: keep natural proportions unless needed to stay symmetrically inside stage.
+    const nextScale = isMobileViewport
+      ? Math.max(0.5, Math.min(1.12, targetWidth / natural))
+      : Math.min(1, targetWidth / natural);
+
+    setScaleX(Number(nextScale.toFixed(4)));
+  }, []);
+
+  useLayoutEffect(() => {
+    measureFit();
+    const parent = spanRef.current?.parentElement;
+    if (!parent || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(measureFit);
+    observer.observe(parent);
+    return () => observer.disconnect();
+  }, [measureFit, text]);
+
+  return (
+    <motion.p
+      custom={direction}
+      variants={{
+        enter: (dir: 1 | -1) => ({ opacity: 0, x: dir * 24 }),
+        center: { opacity: 1, x: 0 },
+        exit: (dir: 1 | -1) => ({ opacity: 0, x: dir * -24 }),
+      }}
+      initial={shouldReduceMotion ? false : "enter"}
+      animate="center"
+      exit={shouldReduceMotion ? undefined : "exit"}
+      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+      className="col-start-1 row-start-1 flex w-full items-center justify-center"
+    >
+      <span
+        ref={spanRef}
+        style={
+          {
+            "--mob-fs": mobileSize,
+            "--desk-fs": desktopSize,
+            transform: `scaleX(${scaleX})`,
+            transformOrigin: "center center",
+          } as CSSProperties
+        }
+        className="font-display inline-block shrink-0 whitespace-nowrap text-center font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-white/[0.075] [font-size:var(--mob-fs)] sm:[font-size:var(--desk-fs)]"
+      >
+        {text}
+      </span>
+    </motion.p>
+  );
+}
+
+/**
+ * Renders the single-line backdrop headline centered symmetrically across the stage.
+ */
+function FitBackdropText(props: FitBackdropTextProps) {
+  return (
+    <div className="grid w-full grid-cols-[minmax(0,1fr)] items-center">
+      <AnimatePresence initial={false} custom={props.direction}>
+        <ScaledBackdropLine key={`bg-${props.text}`} {...props} />
+      </AnimatePresence>
+    </div>
+  );
 }
 
 export function ProjectCarousel({ projects }: ProjectCarouselProps) {
@@ -164,12 +259,12 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
   const mobileCqw =
     charCount <= 10
-      ? "clamp(58px, 17.5cqw, 82px)"
-      : charCount <= 13
-        ? "clamp(42px, 12.6cqw, 60px)"
+      ? "clamp(64px, 18.5cqw, 86px)"
+      : charCount <= 14
+        ? "clamp(54px, 15.0cqw, 70px)"
         : charCount <= 18
-          ? "clamp(33px, 10.2cqw, 48px)"
-          : "clamp(28px, 8.2cqw, 40px)";
+          ? "clamp(50px, 13.8cqw, 64px)"
+          : "clamp(46px, 12.6cqw, 58px)";
   const desktopCqw =
     charCount <= 10
       ? "clamp(78px, 15.6cqw, 210px)"
@@ -238,36 +333,19 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         className="relative -mx-5 flex touch-pan-y items-center justify-center overflow-hidden pt-12 pb-1 sm:mx-0 sm:w-full sm:pt-16 sm:pb-2 lg:pt-24"
         style={{ perspective: "1400px" }}
       >
-        {/* Oversized Background Typography — single-line edge-to-edge, ~80% exposed above bezel, ~20% overlapped */}
+        {/* Oversized Background Typography — corner-to-corner centered on mobile & desktop, ~80% exposed above bezel */}
         <div
           aria-hidden="true"
           style={{ containerType: "inline-size" }}
-          className="pointer-events-none absolute top-[75px] left-1/2 z-10 grid w-[96vw] max-w-[1440px] -translate-x-1/2 -translate-y-[82%] justify-items-center px-2 select-none sm:top-[101px] sm:px-6 lg:top-[150px]"
+          className="pointer-events-none absolute top-[76px] left-1/2 z-10 w-screen max-w-[1440px] -translate-x-1/2 -translate-y-[82%] select-none sm:top-[101px] lg:top-[150px]"
         >
-          <AnimatePresence initial={false} custom={direction}>
-            <motion.p
-              key={`bg-${activeProject ? activeProject.id : "standby"}`}
-              custom={direction}
-              variants={{
-                enter: (dir: 1 | -1) => ({ opacity: 0, x: dir * 24 }),
-                center: { opacity: 1, x: 0 },
-                exit: (dir: 1 | -1) => ({ opacity: 0, x: dir * -24 }),
-              }}
-              initial={shouldReduceMotion ? false : "enter"}
-              animate="center"
-              exit={shouldReduceMotion ? undefined : "exit"}
-              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-              style={
-                {
-                  "--mob-fs": mobileCqw,
-                  "--desk-fs": desktopCqw,
-                } as CSSProperties
-              }
-              className="font-display col-start-1 row-start-1 whitespace-nowrap text-center font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-white/[0.07] [font-size:var(--mob-fs)] sm:[font-size:var(--desk-fs)]"
-            >
-              {backdropTitle}
-            </motion.p>
-          </AnimatePresence>
+          <FitBackdropText
+            text={backdropTitle}
+            direction={direction}
+            shouldReduceMotion={shouldReduceMotion}
+            mobileSize={mobileCqw}
+            desktopSize={desktopCqw}
+          />
         </div>
 
         {/* Soft edge vignette on wide screens */}
