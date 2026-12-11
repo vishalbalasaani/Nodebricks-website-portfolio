@@ -451,7 +451,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
       </div>
 
       {/* Centered Editorial Controls & Project Details */}
-      <div className="mx-auto mt-4 flex max-w-[680px] flex-col items-center gap-4 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+      <div className="mx-auto mt-3 flex max-w-[680px] flex-col items-center gap-3.5 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
         <button
           type="button"
           onClick={handlePrev}

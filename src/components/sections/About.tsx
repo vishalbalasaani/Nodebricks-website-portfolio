@@ -13,7 +13,7 @@ export function About() {
         <SectionDivider />
       </div>
 
-      <div className="relative flex min-h-[300px] items-center py-10 sm:min-h-[340px] sm:py-12 lg:min-h-[380px] lg:py-14">
+      <div className="relative flex min-h-[240px] items-center py-8 sm:min-h-[280px] sm:py-10 lg:min-h-[340px] lg:py-12">
         <AboutMedia media={siteConfig.aboutMedia} />
 
         <div className="relative z-10 mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">

@@ -8,13 +8,13 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 bg-[#09090B]"
+      className="scroll-mt-20 overflow-x-clip bg-[#09090B]"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <SectionDivider />
-        <div className="py-10 sm:py-12">
+        <div className="py-8 sm:py-10 lg:py-12">
           <MotionReveal>
-            <div className="mb-4 text-center sm:mb-6">
+            <div className="mb-3 text-center sm:mb-4">
               <SectionHeading
                 id="projects-heading"
                 title="Projects We've Worked On."

@@ -626,22 +626,22 @@ export function ServiceLaptopShowcase({
                   variants={{
                     enter: (dir: 1 | -1) => ({
                       opacity: 0,
-                      y: dir * 16,
-                      scale: 0.988,
+                      y: dir * 14,
+                      scale: 0.99,
                     }),
                     center: { opacity: 1, y: 0, scale: 1 },
                     exit: (dir: 1 | -1) => ({
                       opacity: 0,
-                      y: dir * -12,
-                      scale: 0.992,
+                      y: dir * -10,
+                      scale: 0.994,
                     }),
                   }}
                   initial="enter"
                   animate="center"
                   exit="exit"
                   transition={{
-                    duration: 0.42,
-                    ease: [0.16, 1, 0.3, 1],
+                    duration: 0.36,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                   className="absolute inset-0 h-full w-full will-change-transform"
                 >

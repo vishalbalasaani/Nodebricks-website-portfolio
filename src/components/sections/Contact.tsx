@@ -21,13 +21,13 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 bg-[#09090B]"
+      className="scroll-mt-24 overflow-x-clip bg-[#09090B]"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
         <SectionDivider />
         <MotionReveal>
-          <div className="py-8 sm:py-10">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="py-7 sm:py-9">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-12">
               <div className="lg:col-span-6">
                 <SectionHeading
                   id="contact-heading"
