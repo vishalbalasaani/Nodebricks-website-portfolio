@@ -31,12 +31,21 @@ export const metadata: Metadata = {
       "We design and develop websites that look great, work smoothly and connect with your customers.",
     type: "website",
     siteName: "NodeBricks",
+    images: [
+      {
+        url: "/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: "NodeBricks icon",
+      },
+    ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "NodeBricks — Web Design & Development",
     description:
       "We design and develop websites that look great, work smoothly and connect with your customers.",
+    images: ["/icon-512.png"],
   },
 };
 
