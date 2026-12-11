@@ -236,19 +236,19 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className={`relative -mx-5 flex touch-pan-y items-center justify-center overflow-hidden pb-1 sm:mx-0 sm:w-full sm:pt-20 sm:pb-2 lg:pt-[104px] ${
-          isLongName ? "pt-[102px]" : "pt-[54px]"
+        className={`relative -mx-5 flex touch-pan-y items-center justify-center overflow-hidden pb-1 sm:mx-0 sm:w-full sm:pt-16 sm:pb-2 lg:pt-24 ${
+          isLongName ? "pt-[72px]" : "pt-12"
         }`}
         style={{ perspective: "1400px" }}
       >
-        {/* Oversized Background Typography — edge-to-edge centered across viewport with ~30% device overlap */}
+        {/* Oversized Background Typography — 80% exposed above bezel, ~20% overlapped by device */}
         <div
           aria-hidden="true"
           style={{ containerType: "inline-size" }}
-          className={`pointer-events-none absolute left-1/2 z-10 grid w-[98vw] max-w-[1440px] -translate-x-1/2 justify-items-center px-3 select-none sm:top-[90px] sm:-translate-y-[70%] sm:px-6 lg:top-[128px] ${
+          className={`pointer-events-none absolute left-1/2 z-10 grid w-[98vw] max-w-[1440px] -translate-x-1/2 justify-items-center px-3 select-none sm:top-[101px] sm:-translate-y-[82%] sm:px-6 lg:top-[150px] ${
             isLongName
-              ? "top-[108px] -translate-y-[70%]"
-              : "top-[60px] -translate-y-[70%]"
+              ? "top-[101px] -translate-y-[82%]"
+              : "top-[77px] -translate-y-[82%]"
           }`}
         >
           <AnimatePresence initial={false} custom={direction}>
@@ -270,7 +270,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                   "--desk-fs": desktopCqw,
                 } as CSSProperties
               }
-              className="font-display col-start-1 row-start-1 text-center font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-white/[0.055] [font-size:var(--mob-fs)] sm:whitespace-nowrap sm:[font-size:var(--desk-fs)]"
+              className="font-display col-start-1 row-start-1 text-center font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-white/[0.065] [font-size:var(--mob-fs)] sm:whitespace-nowrap sm:[font-size:var(--desk-fs)]"
             >
               {backdropTitle}
             </motion.p>
@@ -295,13 +295,15 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
           <div className="aspect-[1024/682] w-full" />
         </div>
 
-        {/* Continuous 3D GPU-composited slide layer */}
+        {/* Continuous 3D GPU-composited slide layer — mirrors stage padding so device aligns 1:1 with spacer */}
         <div
           style={{
             transform: dragOffset ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
             transition: isDragging ? "none" : "transform 220ms cubic-bezier(0.16, 1, 0.3, 1)",
           }}
-          className="absolute inset-0 flex items-center justify-center"
+          className={`absolute inset-0 flex items-center justify-center pb-1 sm:pt-16 sm:pb-2 lg:pt-24 ${
+            isLongName ? "pt-[72px]" : "pt-12"
+          }`}
         >
           <AnimatePresence initial={false} custom={direction}>
             {visibleSlots.map(({ offset, index, project }) => {
