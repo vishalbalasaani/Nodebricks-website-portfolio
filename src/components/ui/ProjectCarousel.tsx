@@ -161,16 +161,15 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
   const backdropTitle = activeProject ? activeProject.name : "NODEBRICKS";
   const charCount = backdropTitle.length;
-  const isLongName = charCount > 13;
 
   const mobileCqw =
     charCount <= 10
-      ? "clamp(58px, 16.8cqw, 82px)"
+      ? "clamp(58px, 17.5cqw, 82px)"
       : charCount <= 13
-        ? "clamp(42px, 12.2cqw, 58px)"
+        ? "clamp(42px, 12.6cqw, 60px)"
         : charCount <= 18
-          ? "clamp(48px, 15.0cqw, 68px)"
-          : "clamp(38px, 11.6cqw, 52px)";
+          ? "clamp(33px, 10.2cqw, 48px)"
+          : "clamp(28px, 8.2cqw, 40px)";
   const desktopCqw =
     charCount <= 10
       ? "clamp(78px, 15.6cqw, 210px)"
@@ -236,20 +235,14 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className={`relative -mx-5 flex touch-pan-y items-center justify-center overflow-hidden pb-1 sm:mx-0 sm:w-full sm:pt-16 sm:pb-2 lg:pt-24 ${
-          isLongName ? "pt-[72px]" : "pt-12"
-        }`}
+        className="relative -mx-5 flex touch-pan-y items-center justify-center overflow-hidden pt-12 pb-1 sm:mx-0 sm:w-full sm:pt-16 sm:pb-2 lg:pt-24"
         style={{ perspective: "1400px" }}
       >
-        {/* Oversized Background Typography — 80% exposed above bezel, ~20% overlapped by device */}
+        {/* Oversized Background Typography — single-line edge-to-edge, ~80% exposed above bezel, ~20% overlapped */}
         <div
           aria-hidden="true"
           style={{ containerType: "inline-size" }}
-          className={`pointer-events-none absolute left-1/2 z-10 grid w-[98vw] max-w-[1440px] -translate-x-1/2 justify-items-center px-3 select-none sm:top-[101px] sm:-translate-y-[82%] sm:px-6 lg:top-[150px] ${
-            isLongName
-              ? "top-[101px] -translate-y-[82%]"
-              : "top-[77px] -translate-y-[82%]"
-          }`}
+          className="pointer-events-none absolute top-[75px] left-1/2 z-10 grid w-[96vw] max-w-[1440px] -translate-x-1/2 -translate-y-[82%] justify-items-center px-2 select-none sm:top-[101px] sm:px-6 lg:top-[150px]"
         >
           <AnimatePresence initial={false} custom={direction}>
             <motion.p
@@ -270,7 +263,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                   "--desk-fs": desktopCqw,
                 } as CSSProperties
               }
-              className="font-display col-start-1 row-start-1 text-center font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-white/[0.065] [font-size:var(--mob-fs)] sm:whitespace-nowrap sm:[font-size:var(--desk-fs)]"
+              className="font-display col-start-1 row-start-1 whitespace-nowrap text-center font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-white/[0.07] [font-size:var(--mob-fs)] sm:[font-size:var(--desk-fs)]"
             >
               {backdropTitle}
             </motion.p>
@@ -301,9 +294,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
             transform: dragOffset ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
             transition: isDragging ? "none" : "transform 220ms cubic-bezier(0.16, 1, 0.3, 1)",
           }}
-          className={`absolute inset-0 flex items-center justify-center pb-1 sm:pt-16 sm:pb-2 lg:pt-24 ${
-            isLongName ? "pt-[72px]" : "pt-12"
-          }`}
+          className="absolute inset-0 flex items-center justify-center pt-12 pb-1 sm:pt-16 sm:pb-2 lg:pt-24"
         >
           <AnimatePresence initial={false} custom={direction}>
             {visibleSlots.map(({ offset, index, project }) => {
